@@ -39,6 +39,7 @@ This is an example and will render the bar between the armor and health bars and
 # Renderer
 
 This is a java class that extends `StatusBarRenderer`.
+It can be registered with `HotbarAPI.registerStatusBarRenderer()`
 When instantiating you need to specify:
 - `Identifier id`: How it will be referenced.
 - `Identifier texture`: Sets the `StatusBar`'s texture.
@@ -47,4 +48,21 @@ When instantiating you need to specify:
 
 The methods you need to override are:
 - `void render(MinecraftClient client, DrawContext context, PlayerEntity playerEntity, int x, int y, StatusBarLogic logic)`:
-  - This is the actual rendering method. `x` and `y` are determined by the api and will update dynamically.
+  - This is the actual rendering method. 
+  - `x` and `y` are determined by the api and will update dynamically.
+  - `logic` is the `StatusBarLogic` and provides whatever `value` and `maxValue` were set. (Really not needed if your using custom rendering)
+- `float getHeight(MinecraftClient client, PlayerEntity playerEntity)`:
+  - Optional. Returns the height of the status bar. Default `10`.
+
+# Logic
+
+This is a java class that extends `StatusBarLogic`.
+It can be registered with `HotbarAPI.registerStatusBarLogic()`
+When instantiating you need to specify:
+- `Identifier id`: How it will be referenced.
+- `StatusBarLogic.RunningFloat maxValue`: Max value of the bar as provided by `PlayerEntity` (ex. `(playerEntity) -> playerEntity.getMaxHealth()`)
+- `StatusBarLogic.RunningFloat value`: Value of the bar as provided by `PlayerEntity` (ex. `(playerEntity) -> playerEntity.getHealth()`)
+
+The methods you need to override are:
+- `boolean isVisible(MinecraftClient client, PlayerEntity playerEntity)`:
+  - Optional. Ddetermines if the status bar is visible. Default `true`.
