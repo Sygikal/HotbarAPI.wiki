@@ -21,4 +21,5 @@ The json is your typical datapack json file whilst the renderer and logic must b
   "direction" : "L2R",
   "renderer": "customhunger:hunger_renderer",
   "logic": "hotbarapi:default"
-}```
+}
+```
