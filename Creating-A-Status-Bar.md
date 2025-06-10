@@ -47,4 +47,4 @@ When instantiating you need to specify:
 
 The methods you need to override are:
 - `void render(MinecraftClient client, DrawContext context, PlayerEntity playerEntity, int x, int y, StatusBarLogic logic)`:
- - This is the actual rendering method. `x` and `y` are determined by the api and will update dynamically.
+  - This is the actual rendering method. `x` and `y` are determined by the api and will update dynamically.
