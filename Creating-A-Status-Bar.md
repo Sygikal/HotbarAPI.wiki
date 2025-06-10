@@ -27,3 +27,12 @@ This is an example and will render the bar between the armor and health bars and
   "logic": "hotbarapi:default"
 }
 ```
+- `before`: Array of status bars that it should render before.
+- `after`: Array of status bars that it should render after.
+- `replace`: Status bar it will replace:
+- `texture`: Probably not needed if your using a custom renderer, has to follow a certain format if your using default renderer.
+- `position`: `LEFT` or `RIGHT` for which side of the hotbar its on.
+- `direction`: `L2R` or `R2L` for which way it will fill up.
+- `renderer`: (Optional) The renderer to use, if not set it will use default simple one.
+- `logic`: The logic for when the bar will be visible, and which values it will read (if using default renderer)
+
