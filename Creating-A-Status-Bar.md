@@ -36,3 +36,15 @@ This is an example and will render the bar between the armor and health bars and
 - `renderer`: (Optional) The renderer to use, if not set it will use default simple one.
 - `logic`: The logic for when the bar will be visible, and which values it will read (if using default renderer)
 
+# Renderer
+
+This is a java class that extends `StatusBarRenderer`.
+When instantiating you need to specify:
+- `Identifier id`: How it will be referenced.
+- `Identifier texture`: Sets the `StatusBar`'s texture.
+- `StatusBarRenderer.Position positon`: `LEFT` or `RIGHT` for which side of the hotbar its on (overwritten by whatever's in the json file)
+- `StatusBarRenderer.Direction direction`: `L2R` or `R2L` for which way it will fill up (overwritten by whatever's in the json file)
+
+The methods you need to override are:
+- `void render(MinecraftClient client, DrawContext context, PlayerEntity playerEntity, int x, int y, StatusBarLogic logic)`:
+ - This is the actual rendering method. `x` and `y` are determined by the api and will update dynamically.
