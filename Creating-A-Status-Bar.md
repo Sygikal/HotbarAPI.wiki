@@ -8,7 +8,8 @@ The json is your typical datapack json file whilst the renderer and logic must b
 
 # JSON
 `data/custom_hotbar_datapack/status_bar/custom.json`
-```{
+```
+{
   "before": [
     "minecraft:armor"
   ],
